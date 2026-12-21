@@ -2,6 +2,11 @@ name: Build and deploy GitHub Pages
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [framework-release]
+  schedule:
+    # Check periodically whether the framework has a newer release.
+    - cron: "*/10 * * * *"
 
 permissions:
   contents: read
@@ -13,7 +18,50 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+    steps:
+      - name: Check whether a rebuild is needed
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ "${GITHUB_EVENT_NAME}" != "schedule" ]; then
+            echo "should_build=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          if ! release_json="$(curl -fsSL --retry 3 \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/codeigniter3-extended/codeigniter/releases/latest")"; then
+            echo "Could not fetch latest release; skipping scheduled rebuild"
+            echo "should_build=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          latest="$(printf '%s' "${release_json}" | python3 -c 'import json,sys; tag = str(json.load(sys.stdin).get("tag_name") or ""); print(tag[1:] if tag.lower().startswith("v") else tag)')"
+
+          live="$(curl -fsSL --retry 3 "https://codeigniter3-extended.github.io/" \
+            | sed -n 's/.*<meta name="release-version" content="\([^"]*\)".*/\1/p' \
+            | head -n 1 || true)"
+
+          echo "Latest release: ${latest}"
+          echo "Live site version: ${live:-unknown}"
+
+          if [ -n "${latest}" ] && [ "${latest}" != "${live}" ]; then
+            echo "should_build=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "should_build=false" >> "${GITHUB_OUTPUT}"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -47,6 +95,7 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -2,16 +2,27 @@
 
 Landing page for the [CodeIgniter 3 Extended](https://github.com/codeigniter3-extended/codeigniter) project.
 
-A Jekyll site built and deployed manually via GitHub Actions. The `user_guide`
-is taken from the latest CodeIgniter 3 Extended release archive.
+A Jekyll site built and deployed by GitHub Actions. The `user_guide` is taken
+from the latest CodeIgniter 3 Extended release archive.
 The layout follows the classic codeigniter.com landing page.
 
 ## Deploy
 
-The workflow only runs when triggered manually (not on push):
+The workflow does not run on every push. It is triggered by:
 
-- GitHub → Actions → **Build and deploy GitHub Pages** → **Run workflow**, or
-- `gh workflow run pages.yml`
+- Manual run: GitHub → Actions → **Build and deploy GitHub Pages** → **Run workflow**,
+  or `gh workflow run pages.yml`
+- `repository_dispatch` event `framework-release` sent by the framework repo's
+  release workflow
+- A scheduled check every 10 minutes, which rebuilds only when the latest
+  framework release differs from the version shown on the live site
+
+For instant rebuilds after a framework release, add a fine-grained personal
+access token as the `PAGES_DISPATCH_TOKEN` secret in the
+`codeigniter3-extended/codeigniter` repository. The token needs **Contents: read
+and write** access to `codeigniter3-extended/codeigniter3-extended.github.io`.
+The framework release workflow sends the dispatch; if the secret is missing it
+skips the dispatch and the scheduled check still picks up the release.
 
 Before building, the workflow runs `scripts/update-release-info.sh`, which reads
 the latest GitHub release and updates `version` and `release_date` in
