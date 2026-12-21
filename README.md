@@ -2,9 +2,16 @@
 
 Landing page for the [CodeIgniter 3 Extended](https://github.com/codeigniter3-extended/codeigniter) project.
 
-A Jekyll site built and deployed by GitHub Actions. The `user_guide` is taken
-from the matching CodeIgniter 3 Extended release archive.
+A Jekyll site built and deployed manually via GitHub Actions. The `user_guide`
+is taken from the latest CodeIgniter 3 Extended release archive.
 The layout follows the classic codeigniter.com landing page.
+
+## Deploy
+
+The workflow only runs when triggered manually (not on push):
+
+- GitHub → Actions → **Build and deploy GitHub Pages** → **Run workflow**, or
+- `gh workflow run pages.yml`
 
 ## Structure
 
