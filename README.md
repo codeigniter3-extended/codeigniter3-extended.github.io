@@ -2,7 +2,8 @@
 
 Landing page for the [CodeIgniter 3 Extended](https://github.com/codeigniter3-extended/codeigniter) project.
 
-A Jekyll site, built automatically by GitHub Pages from the `main` branch.
+A Jekyll site built and deployed by GitHub Actions. The `user_guide` is taken
+from the matching CodeIgniter 3 Extended release archive.
 The layout follows the classic codeigniter.com landing page.
 
 ## Structure
@@ -16,6 +17,8 @@ assets/css/style.css   Styles
 assets/js/main.js      Mobile nav toggle
 assets/img/            CodeIgniter logo and favicon
 assets/fonts/          Raleway (self-hosted, latin subset)
+scripts/               Fetch user_guide from a release archive
+.github/workflows/     Build & deploy GitHub Pages workflow
 Gemfile                Dependencies for local development
 ```
 
@@ -23,7 +26,7 @@ Gemfile                Dependencies for local development
 
 ### With Docker (no Ruby needed)
 
-Build the site:
+Build the site, add the user guide, then serve the output:
 
 ```sh
 docker run --rm --entrypoint "" --user "$(id -u):$(id -g)" \
@@ -31,29 +34,35 @@ docker run --rm --entrypoint "" --user "$(id -u):$(id -g)" \
   -e PATH=/usr/gem/bin:/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
   -v "$PWD":/srv/jekyll -w /srv/jekyll \
   jekyll/jekyll:4.2.2 jekyll build
-```
 
-Then serve the output:
-
-```sh
+./scripts/fetch-user-guide.sh
 python3 -m http.server 4000 --directory _site
 ```
+
+Then open <http://localhost:4000>.
 
 ### With local Ruby
 
 ```sh
 bundle install
-bundle exec jekyll serve
+bundle exec jekyll build
+./scripts/fetch-user-guide.sh
+python3 -m http.server 4000 --directory _site
 ```
-
-Then open <http://localhost:4000>.
 
 ## Updating for a new release
 
 Update `version` and `release_date` in `_config.yml`. Download links, hero text,
-well text and footer links are generated from those values.
+well text, footer links and the user guide version are generated from those values.
 
 ## User guide
 
-Documentation links point to `/user_guide/`. The built user guide is synced
-into that folder via CI/CD.
+Documentation links point to `/user_guide/`. The GitHub Actions workflow builds
+the Jekyll site, then runs `scripts/fetch-user-guide.sh`, which downloads
+`CodeIgniter-<version>.zip` from the
+[CodeIgniter 3 Extended releases](https://github.com/codeigniter3-extended/codeigniter/releases),
+extracts its `user_guide/` folder and places it in `_site/user_guide/` before
+deploying to GitHub Pages.
+
+To preview the user guide locally, run `./scripts/fetch-user-guide.sh` after
+building `_site` (as shown above).
