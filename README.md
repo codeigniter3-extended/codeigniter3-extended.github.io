@@ -13,6 +13,11 @@ The workflow only runs when triggered manually (not on push):
 - GitHub → Actions → **Build and deploy GitHub Pages** → **Run workflow**, or
 - `gh workflow run pages.yml`
 
+Before building, the workflow runs `scripts/update-release-info.sh`, which reads
+the latest GitHub release and updates `version` and `release_date` in
+`_config.yml` for that build. The download links, hero text, well text, footer
+and user guide therefore all follow the latest release.
+
 ## Structure
 
 ```
@@ -24,7 +29,7 @@ assets/css/style.css   Styles
 assets/js/main.js      Mobile nav toggle
 assets/img/            CodeIgniter logo and favicon
 assets/fonts/          Raleway (self-hosted, latin subset)
-scripts/               Fetch user_guide from a release archive
+scripts/               Update release info & fetch user_guide from GitHub releases
 .github/workflows/     Build & deploy GitHub Pages workflow
 Gemfile                Dependencies for local development
 ```
@@ -59,9 +64,10 @@ python3 -m http.server 4000 --directory _site
 
 ## Updating for a new release
 
-Update `version` and `release_date` in `_config.yml`. Download links, hero text,
-well text and footer links are generated from those values. The user guide is
-fetched automatically from the latest GitHub release.
+Nothing to do for deployments: the workflow pulls the latest release version,
+release date and user guide automatically. `version` and `release_date` in
+`_config.yml` remain as fallback values for local builds; update them there too
+if you want local previews to match the latest release.
 
 ## User guide
 
