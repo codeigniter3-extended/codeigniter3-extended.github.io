@@ -1,0 +1,25 @@
+title: CodeIgniter 3 Extended
+description: >-
+  CodeIgniter 3 Extended is a community-maintained fork of CodeIgniter: a powerful PHP
+  framework with a very small footprint, with fresh bug fixes and PHP 8.1 compatibility.
+url: "https://codeigniter3-extended.github.io"
+baseurl: ""
+
+# Release info — update these for a new release
+version: "3.1.14"
+release_date: "December 21, 2026"
+
+# Project links
+repo_url: "https://github.com/codeigniter3-extended/codeigniter"
+releases_url: "https://github.com/codeigniter3-extended/codeigniter/releases"
+issues_url: "https://github.com/codeigniter3-extended/codeigniter/issues"
+license_url: "https://github.com/codeigniter3-extended/codeigniter/blob/main/license.txt"
+changelog_url: "https://github.com/codeigniter3-extended/codeigniter/blob/main/user_guide_src/source/changelog.rst"
+
+# Built user guide, synced via CI/CD
+docs_url: "/user_guide/"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
