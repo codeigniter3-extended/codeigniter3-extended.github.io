@@ -53,16 +53,20 @@ python3 -m http.server 4000 --directory _site
 ## Updating for a new release
 
 Update `version` and `release_date` in `_config.yml`. Download links, hero text,
-well text, footer links and the user guide version are generated from those values.
+well text and footer links are generated from those values. The user guide is
+fetched automatically from the latest GitHub release.
 
 ## User guide
 
 Documentation links point to `/user_guide/`. The GitHub Actions workflow builds
-the Jekyll site, then runs `scripts/fetch-user-guide.sh`, which downloads
-`CodeIgniter-<version>.zip` from the
-[CodeIgniter 3 Extended releases](https://github.com/codeigniter3-extended/codeigniter/releases),
-extracts its `user_guide/` folder and places it in `_site/user_guide/` before
-deploying to GitHub Pages.
+the Jekyll site, then runs `scripts/fetch-user-guide.sh`, which looks up the
+latest release via the GitHub API
+(`repos/codeigniter3-extended/codeigniter/releases/latest`), downloads its
+`CodeIgniter-<version>.zip`, extracts the `user_guide/` folder and places it in
+`_site/user_guide/` before deploying to GitHub Pages.
+
+To fetch a specific version instead, pass it as an argument:
+`./scripts/fetch-user-guide.sh 3.1.14`.
 
 To preview the user guide locally, run `./scripts/fetch-user-guide.sh` after
 building `_site` (as shown above).
