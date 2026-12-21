@@ -36,7 +36,9 @@ jobs:
       - name: Fetch user guide from latest release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./scripts/fetch-user-guide.sh
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          ./scripts/fetch-user-guide.sh
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
