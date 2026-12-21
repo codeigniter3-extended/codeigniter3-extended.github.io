@@ -27,7 +27,8 @@ _layouts/default.html  Base HTML layout (head, nav, content, footer)
 _includes/             Page sections: nav, hero, wells, features, footer
 assets/css/style.css   Styles
 assets/js/main.js      Mobile nav toggle
-assets/img/            CodeIgniter logo and favicon
+assets/img/            CodeIgniter logos
+favicon.ico            Site favicon (served at /favicon.ico)
 assets/fonts/          Raleway (self-hosted, latin subset)
 scripts/               Update release info & fetch user_guide from GitHub releases
 .github/workflows/     Build & deploy GitHub Pages workflow
