@@ -14,15 +14,13 @@ The workflow does not run on every push. It is triggered by:
   or `gh workflow run pages.yml`
 - `repository_dispatch` event `framework-release` sent by the framework repo's
   release workflow
-- A scheduled check every 10 minutes, which rebuilds only when the latest
-  framework release differs from the version shown on the live site
 
 For instant rebuilds after a framework release, add a fine-grained personal
 access token as the `PAGES_DISPATCH_TOKEN` secret in the
 `codeigniter3-extended/codeigniter` repository. The token needs **Contents: read
 and write** access to `codeigniter3-extended/codeigniter3-extended.github.io`.
 The framework release workflow sends the dispatch; if the secret is missing it
-skips the dispatch and the scheduled check still picks up the release.
+skips the dispatch and the release will not trigger a rebuild automatically.
 
 Before building, the workflow runs `scripts/update-release-info.sh`, which reads
 the latest GitHub release and updates `version` and `release_date` in
