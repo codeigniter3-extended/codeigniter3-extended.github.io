@@ -501,10 +501,12 @@ p {
 .hero-logo-mark {
   position: relative;
   display: inline-block;
+  width: min(240px, 100%);
 }
 
 .hero-logo img {
-  width: min(240px, 100%);
+  display: block;
+  width: 100%;
   height: auto;
 }
 
@@ -885,7 +887,7 @@ p {
     justify-content: center;
   }
 
-  .hero-logo img {
+  .hero-logo-mark {
     width: 150px;
   }
 
@@ -1075,7 +1077,7 @@ p {
     gap: 20px;
   }
 
-  .hero-logo img {
+  .hero-logo-mark {
     width: 110px;
   }
 
