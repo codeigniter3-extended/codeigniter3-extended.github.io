@@ -2,10 +2,10 @@
     <div class="footer-menu">
       <div class="container">
         <ul class="footer-nav">
-          <li><a href="{{ site.repo_url }}/releases/download/{{ site.version }}/CodeIgniter-{{ site.version }}.zip">Download</a></li>
-          <li><a href="{{ site.docs_url | relative_url }}">Documentation</a></li>
-          <li><a href="{{ site.releases_url }}" target="_blank" rel="noopener">Releases</a></li>
-          <li><a href="{{ site.license_url }}" target="_blank" rel="noopener">License</a></li>
+          <li><a href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">Download</a></li>
+          <li><a href="{{ .Site.Params.docs_url | relURL }}">Documentation</a></li>
+          <li><a href="{{ .Site.Params.releases_url }}" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="{{ .Site.Params.license_url }}" target="_blank" rel="noopener">License</a></li>
         </ul>
       </div>
     </div>
@@ -17,7 +17,7 @@
           fostered by <a href="https://www.bcit.ca/" target="_blank" rel="noopener">BCIT</a>, and is a project of the
           CodeIgniter Foundation. Thanks to all contributors.
         </p>
-        <p class="copyright-year">&copy; {{ site.time | date: '%Y' }} CodeIgniter 3 Extended contributors.</p>
+        <p class="copyright-year">&copy; {{ now.Year }} CodeIgniter 3 Extended contributors.</p>
       </div>
     </div>
   </footer>

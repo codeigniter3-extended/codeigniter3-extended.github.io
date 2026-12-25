@@ -75,23 +75,23 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
         with:
-          source: ./
-          destination: ./_site
+          hugo-version: '0.173.1'
+
+      - name: Build with Hugo
+        run: hugo --gc
 
       - name: Fetch user guide from latest release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          sudo chown -R "$(id -u):$(id -g)" _site
-          ./scripts/fetch-user-guide.sh
+        run: ./scripts/fetch-user-guide.sh
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./_site
+          path: ./public
 
   deploy:
     needs: build

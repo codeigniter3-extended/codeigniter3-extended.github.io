@@ -1,0 +1,23 @@
+baseURL = "https://codeigniter3-extended.github.io/"
+locale = "en-us"
+title = "CodeIgniter 3 Extended"
+publishDir = "public"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableHugoGeneratorInject = true
+
+[params]
+description = "CodeIgniter 3 Extended is a community-maintained fork of CodeIgniter: a powerful PHP framework with a very small footprint, with fresh bug fixes and PHP 8.1 compatibility."
+
+# Release info — updated automatically by scripts/update-release-info.sh
+version = "3.1.15"
+release_date = "December 24, 2026"
+
+# Project links
+repo_url = "https://github.com/codeigniter3-extended/codeigniter"
+releases_url = "https://github.com/codeigniter3-extended/codeigniter/releases"
+issues_url = "https://github.com/codeigniter3-extended/codeigniter/issues"
+license_url = "https://github.com/codeigniter3-extended/codeigniter/blob/main/license.txt"
+changelog_url = "https://github.com/codeigniter3-extended/codeigniter/blob/main/user_guide_src/source/changelog.rst"
+
+# Built user guide, synced via CI/CD
+docs_url = "/user_guide/"

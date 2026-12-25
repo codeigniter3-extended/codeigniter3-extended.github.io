@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Update the page's version and release date in _config.yml from the latest
+# Update the page's version and release date in hugo.toml from the latest
 # CodeIgniter 3 Extended GitHub release. Used by the deploy workflow before
-# Jekyll builds the site.
+# Hugo builds the site.
 
 set -euo pipefail
 
@@ -40,24 +40,24 @@ if published:
     month = dt.strftime("%B")
     date = f"{month} {dt.day}, {dt.year}"
 
-path = "_config.yml"
+path = "hugo.toml"
 with open(path, encoding="utf-8") as fh:
     text = fh.read()
 
 text, version_count = re.subn(
-    r"(?m)^version:[^\n]*$", f"version: \"{version}\"", text, count=1
+    r"(?m)^version\s*=\s*.*$", f"version = \"{version}\"", text, count=1
 )
 date_count = 1
 if date:
     text, date_count = re.subn(
-        r"(?m)^release_date:[^\n]*$", f"release_date: \"{date}\"", text, count=1
+        r"(?m)^release_date\s*=\s*.*$", f"release_date = \"{date}\"", text, count=1
     )
 
 if version_count != 1 or date_count != 1:
-    raise SystemExit("Could not update version/release_date in _config.yml")
+    raise SystemExit("Could not update version/release_date in hugo.toml")
 
 with open(path, "w", encoding="utf-8") as fh:
     fh.write(text)
 
-print(f"Updated _config.yml: version={version}" + (f", release_date={date}" if date else ""))
+print(f"Updated hugo.toml: version={version}" + (f", release_date={date}" if date else ""))
 '

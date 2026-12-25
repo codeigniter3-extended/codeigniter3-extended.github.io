@@ -3,10 +3,9 @@
 #
 # Usage: scripts/fetch-user-guide.sh [version] [destination]
 #   version      optional; defaults to the latest GitHub release (without leading "v")
-#   destination  defaults to _site/user_guide
+#   destination  defaults to public/user_guide
 #
-# Run this after `jekyll build` so the user guide is added to the built site
-# (Jekyll skips Sphinx's underscore-prefixed asset directories).
+# Run this after `hugo` so the user guide is added to the built site.
 
 set -euo pipefail
 
@@ -14,7 +13,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 REPO="codeigniter3-extended/codeigniter"
-DEST="${2:-_site/user_guide}"
+DEST="${2:-public/user_guide}"
 
 if [ "${1:-}" != "" ]; then
   VERSION="${1#v}"
@@ -41,7 +40,7 @@ import sys
 repo = os.environ["REPO"]
 release = json.load(sys.stdin)
 tag = str(release.get("tag_name") or "")
-version = tag[1:] if tag.startswith("v") else tag
+version = tag[1:] if tag.lower().startswith("v") else tag
 asset = next(
     (
         a.get("browser_download_url")

@@ -1,5 +1,4 @@
-_site/
+public/
+resources/
+.hugo_build.lock
 user_guide/
-.jekyll-cache/
-.sass-cache/
-.jekyll-metadata
