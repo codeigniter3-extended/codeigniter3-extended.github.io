@@ -1,17 +1,6 @@
 {{ define "main" }}
   {{ partial "hero.html" . }}
-
-  <main id="content">
-    <div class="container">
-
-      <!-- Big Links -->
-      {{ partial "wells.html" . }}
-
-      <hr>
-
-      <!-- Features -->
-      {{ partial "features.html" . }}
-
-    </div>
-  </main>
+  {{ partial "quicklinks.html" . }}
+  {{ partial "features.html" . }}
+  {{ partial "cta.html" . }}
 {{ end }}

@@ -1,0 +1,28 @@
+  <nav class="navbar" id="mainnav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ "" | relURL }}">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span class="brand-name">Code<strong>Igniter</strong><sup>3</sup></span>
+        <span class="brand-tag">Extended</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" aria-expanded="false" aria-controls="navbarNav" aria-label="Toggle navigation">
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+      </button>
+
+      <ul class="navbar-nav nav-links" id="navbarNav">
+        <li><a class="nav-link" href="{{ "" | relURL }}">Home</a></li>
+        <li class="nav-cta">
+          <a class="nav-link nav-download" href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download
+          </a>
+        </li>
+        <li><a class="nav-link" href="{{ .Site.Params.docs_url | relURL }}">Documentation</a></li>
+        <li><a class="nav-link" href="{{ .Site.Params.changelog_url | relURL }}">Changelog</a></li>
+        <li><a class="nav-link nav-github" href="{{ .Site.Params.repo_url }}" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>

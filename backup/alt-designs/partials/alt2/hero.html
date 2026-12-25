@@ -1,0 +1,38 @@
+  <header class="v2-hero">
+    <div class="v2-hero-grid">
+      <div class="v2-hero-copy">
+        <p class="v2-kicker"><span aria-hidden="true">//</span> community-maintained &middot; codeigniter 3</p>
+        <h1>CodeIgniter Rocks.<br><em>Built for modern PHP.</em></h1>
+        <p class="v2-lead">
+          CodeIgniter 3 Extended is a community-maintained fork of CodeIgniter, a powerful PHP
+          framework with a very small footprint, built for developers who need a simple and elegant
+          toolkit to create full-featured web applications.
+        </p>
+        <div class="v2-actions">
+          <a class="v2-btn v2-btn-primary" href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download v{{ .Site.Params.version }}
+          </a>
+          <a class="v2-btn v2-btn-outline" href="{{ .Site.Params.docs_url | relURL }}">Read the Manual</a>
+          <a class="v2-btn v2-btn-link" href="{{ .Site.Params.repo_url }}" target="_blank" rel="noopener">View source &rarr;</a>
+        </div>
+        <div class="v2-meta-row">
+          <span><strong>v{{ .Site.Params.version }}</strong> latest release</span>
+          <span>{{ .Site.Params.release_date }}</span>
+          <span>MIT License</span>
+        </div>
+        <p class="v2-disclaimer">Not the official CodeIgniter distribution.</p>
+      </div>
+
+      <div class="v2-hero-panel" aria-hidden="true">
+        <div class="v2-orbit v2-orbit-one"></div>
+        <div class="v2-orbit v2-orbit-two"></div>
+        <img class="v2-hero-logo" src="{{ "assets/img/ci-logo-big.png" | relURL }}" width="155" height="200" alt="">
+        <div class="v2-release-card">
+          <span class="v2-release-label">Latest release</span>
+          <strong>v{{ .Site.Params.version }}</strong>
+          <span class="v2-release-meta">PHP 5.3 &ndash; 8.1 &middot; 2 MB &middot; MIT</span>
+        </div>
+      </div>
+    </div>
+  </header>

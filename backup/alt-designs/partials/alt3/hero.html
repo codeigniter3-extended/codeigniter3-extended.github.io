@@ -1,0 +1,29 @@
+  <header class="v3-hero">
+    <div class="v3-container v3-hero-inner">
+      <div class="v3-logo-tile" aria-hidden="true">
+        <img src="{{ "assets/img/ci-logo-big.png" | relURL }}" width="155" height="200" alt="">
+      </div>
+      <span class="v3-eyebrow"><span class="v3-eyebrow-dot"></span>Community-maintained CodeIgniter 3</span>
+      <h1>CodeIgniter Rocks</h1>
+      <p class="v3-tagline">Simple, fast, and maintained for modern PHP.</p>
+      <p class="v3-lead">
+        CodeIgniter 3 Extended is a community-maintained fork of CodeIgniter, a powerful PHP
+        framework with a very small footprint, built for developers who need a simple and elegant
+        toolkit to create full-featured web applications.
+      </p>
+      <div class="v3-actions">
+        <a class="v3-btn v3-btn-primary" href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download v{{ .Site.Params.version }}
+        </a>
+        <a class="v3-btn v3-btn-light" href="{{ .Site.Params.docs_url | relURL }}">Read the Manual</a>
+        <a class="v3-btn v3-btn-ghost" href="{{ .Site.Params.repo_url }}" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="v3-meta">
+        <strong>v{{ .Site.Params.version }}</strong>
+        <span>{{ .Site.Params.release_date }}</span>
+        <span>MIT License</span>
+        <span>Not the official CodeIgniter distribution</span>
+      </p>
+    </div>
+  </header>

@@ -1,0 +1,640 @@
+/* ==========================================================================
+   CodeIgniter 3 Extended — Landing Page
+   Based on the classic codeigniter.com (2020) design
+   ========================================================================== */
+
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/raleway-latin.woff2") format("woff2");
+}
+
+:root {
+  --orange: #dd4814;
+  --orange-dark: #ae3910;
+  --orange-darker: #97310e;
+  --teal: #8ba8af;
+  --blue: #007bff;
+  --blue-dark: #0056b3;
+  --ink: #212529;
+  --body: #333333;
+  --muted: #808080;
+  --well-bg: #f5f5f5;
+  --footer-menu: #dedede;
+  --footer-copy: #3e3e3e;
+  --nav-h: 54px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--nav-h);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--blue-dark);
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0 0 8px;
+  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+h5 {
+  font-size: 19px;
+  line-height: 20px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(0, 123, 255, 0.55);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--nav-h);
+  background-color: var(--orange);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.navbar-brand:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: url("../img/ci-logo-white.png") center / contain no-repeat;
+}
+
+.brand-text strong {
+  font-weight: 700;
+}
+
+.brand-tag {
+  margin-left: 2px;
+  margin-top: 3px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.18);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.nav-item {
+  height: 100%;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.42;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background-color: var(--orange-darker);
+  text-decoration: none;
+}
+
+.nav-item.active .nav-link {
+  background-color: var(--orange-dark);
+}
+
+.nav-home svg {
+  width: 16px;
+  height: 16px;
+}
+
+.navbar-toggler {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggler-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .toggler-bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------- Jumbotron ---------- */
+
+.jumbotron {
+  background-color: var(--teal);
+  padding: 32px 0;
+}
+
+.jumbotron-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.jumbotron-logo {
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+  text-align: center;
+}
+
+.jumbotron-logo img {
+  width: 155px;
+  height: auto;
+  margin: 4px auto 0;
+}
+
+.jumbotron-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 66.6667%;
+}
+
+.jumbotron h1 {
+  margin: 0 0 8px;
+  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.jumbotron p.lead {
+  margin-bottom: 16px;
+  padding-right: 20%;
+  font-size: 125%;
+  font-weight: 300;
+  letter-spacing: 0.33px;
+  line-height: 1.5;
+  color: var(--body);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.jumbotron-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  background: #ffffff;
+  color: #212529;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gh-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.gh-btn:hover {
+  background: #f3f3f3;
+  color: #212529;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.gh-btn-primary {
+  border-color: var(--orange-dark);
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.gh-btn-primary:hover {
+  background: var(--orange-dark);
+  color: #ffffff;
+}
+
+.jumbotron-meta {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(33, 37, 41, 0.8);
+}
+
+/* ---------- Content ---------- */
+
+#content {
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+hr {
+  margin: 28px 0;
+  border: 0;
+  border-top: 1px solid #eeeeee;
+}
+
+/* Wells */
+
+.wells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  margin-bottom: 28px;
+}
+
+.well {
+  padding: 16px;
+  background-color: var(--well-bg);
+  text-align: center;
+}
+
+.stat-icon {
+  height: 50px;
+  margin-bottom: 4px;
+  color: var(--teal);
+}
+
+.stat-icon svg {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
+}
+
+.stat-number {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.well > div:last-child {
+  font-size: 16px;
+}
+
+/* Features */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 30px;
+  color: var(--muted);
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  min-height: 80px;
+  margin-bottom: 55px;
+}
+
+.feature-icon {
+  flex: none;
+  width: 55px;
+  height: 55px;
+  margin-top: 8px;
+  color: var(--teal);
+}
+
+.feature-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.feature-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.features .feature h5 {
+  margin: 10px 0 6px;
+  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #404040;
+}
+
+.features .feature p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  flex-shrink: 0;
+  border-top: 1px solid #cccccc;
+}
+
+.footer-menu {
+  background-color: var(--footer-menu);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav a {
+  display: block;
+  padding: 8px 10px;
+  color: #5b5b5d;
+  font-size: 15px;
+}
+
+.footer-nav a:hover {
+  background-color: var(--footer-copy);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-copyright {
+  background-color: var(--footer-copy);
+  padding: 18px 0;
+}
+
+.footer-copyright p {
+  margin: 0 0 6px;
+  color: #c0c0c0;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.footer-copyright p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-copyright a {
+  color: #ffffff;
+}
+
+.footer-copyright a:hover {
+  color: #ffffff;
+}
+
+.footer-copyright .copyright-year {
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991px) {
+  .jumbotron {
+    padding: 16px 0 22px;
+  }
+
+  .jumbotron-logo {
+    display: none;
+  }
+
+  .jumbotron-copy {
+    max-width: 100%;
+  }
+
+  .jumbotron p.lead {
+    padding-right: 0;
+  }
+
+  .wells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .navbar-toggler {
+    display: flex;
+  }
+
+  .navbar-nav {
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    background-color: var(--orange);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    display: none;
+  }
+
+  .navbar-nav.is-open {
+    display: flex;
+  }
+
+  .nav-item {
+    height: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .nav-link {
+    height: auto;
+    padding: 13px 20px;
+  }
+
+  .nav-home svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .features .feature:last-child {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 575px) {
+  .navbar-brand {
+    font-size: 22px;
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-tag {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .jumbotron h1 {
+    font-size: 34px;
+  }
+
+  .jumbotron p.lead {
+    font-size: 19px;
+  }
+
+  .wells {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .well {
+    padding: 20px 16px;
+  }
+
+  .feature {
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .feature-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .footer-copyright p {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+  }
+}

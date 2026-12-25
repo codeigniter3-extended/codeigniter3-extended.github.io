@@ -1,0 +1,45 @@
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-logo" aria-hidden="true">
+        <img src="{{ "assets/img/ci-logo-brand.png" | relURL }}" width="155" height="200" alt="">
+      </div>
+
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Extended support for CodeIgniter 3</span>
+        <h1>CodeIgniter<sup>3</sup> Extended.</h1>
+        <p class="hero-tagline">The community-maintained CodeIgniter 3 for modern PHP.</p>
+        <p class="lead">
+          CodeIgniter<sup>3</sup> Extended provides ongoing support for CodeIgniter 3, with fresh bug fixes,
+          security updates, and compatibility from PHP 5.3 through 8.1. Drop it in as a direct
+          replacement and keep building on a framework with a very small footprint.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download v{{ .Site.Params.version }}
+          </a>
+          <a class="btn btn-ghost" href="{{ .Site.Params.docs_url | relURL }}">Read the Manual</a>
+          <a class="btn btn-link" href="{{ .Site.Params.repo_url }}" target="_blank" rel="noopener">
+            View on GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <dl class="hero-meta">
+          <div>
+            <dt>Release</dt>
+            <dd>v{{ .Site.Params.version }}</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd>{{ .Site.Params.release_date }}</dd>
+          </div>
+          <div>
+            <dt>License</dt>
+            <dd>MIT</dd>
+          </div>
+        </dl>
+        <p class="hero-disclaimer">Not the official CodeIgniter distribution.</p>
+      </div>
+
+    </div>
+  </header>

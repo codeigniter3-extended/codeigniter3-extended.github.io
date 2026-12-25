@@ -1,7 +1,8 @@
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="footer-menu">
-      <div class="container">
-        <ul class="footer-nav">
+      <div class="container footer-menu-inner">
+        <span class="footer-brand">CodeIgniter<sup>3</sup> Extended</span>
+        <ul class="footer-links">
           <li><a href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">Download</a></li>
           <li><a href="{{ .Site.Params.docs_url | relURL }}">Documentation</a></li>
           <li><a href="{{ .Site.Params.releases_url }}" target="_blank" rel="noopener">Releases</a></li>
@@ -12,12 +13,12 @@
     <div class="footer-copyright">
       <div class="container">
         <p>
-          CodeIgniter 3 Extended is a community-maintained fork and is not the official CodeIgniter distribution.
+          CodeIgniter<sup>3</sup> Extended is a community-maintained fork and is not the official CodeIgniter distribution.
           CodeIgniter was created by <a href="https://www.ellislab.com/" target="_blank" rel="noopener">EllisLab</a>,
           fostered by <a href="https://www.bcit.ca/" target="_blank" rel="noopener">BCIT</a>, and is a project of the
           CodeIgniter Foundation. Thanks to all contributors.
         </p>
-        <p class="copyright-year">&copy; {{ now.Year }} CodeIgniter 3 Extended contributors.</p>
+        <p class="copyright-year">&copy; {{ now.Year }} CodeIgniter<sup>3</sup> Extended contributors.</p>
       </div>
     </div>
   </footer>
