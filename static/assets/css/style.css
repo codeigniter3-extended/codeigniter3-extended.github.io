@@ -515,7 +515,8 @@ p {
   top: 62%;
   left: 50%;
   display: inline-block;
-  padding: 8px 16px;
+  width: 108%;
+  padding: 8px 10px;
   border: 3px solid var(--ink);
   border-radius: 5px;
   box-shadow: inset 0 0 0 1px rgba(33, 37, 41, 0.35);
@@ -523,7 +524,9 @@ p {
   font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 18px;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-align: center;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -893,9 +896,12 @@ p {
   }
 
   .hero-stamp {
-    padding: 5px 10px;
+    width: 110%;
+    padding: 5px 8px;
     border-width: 2px;
     font-size: 13px;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
   }
 
   .eyebrow {
@@ -1081,8 +1087,11 @@ p {
   }
 
   .hero-stamp {
-    padding: 4px 8px;
+    width: 110%;
+    padding: 4px 6px;
     font-size: 11px;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
   }
 
   .hero-meta {
