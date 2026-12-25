@@ -18,7 +18,7 @@ repo_url = "https://github.com/codeigniter3-extended/codeigniter"
 releases_url = "https://github.com/codeigniter3-extended/codeigniter/releases"
 issues_url = "https://github.com/codeigniter3-extended/codeigniter/issues"
 license_url = "https://github.com/codeigniter3-extended/codeigniter/blob/main/license.txt"
-changelog_url = "https://github.com/codeigniter3-extended/codeigniter/blob/main/user_guide_src/source/changelog.rst"
+changelog_url = "/user_guide/changelog.html"
 
 # Built user guide, synced via CI/CD
 docs_url = "/user_guide/"

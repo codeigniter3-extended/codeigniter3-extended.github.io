@@ -14,13 +14,13 @@
 
       <ul class="navbar-nav" id="navbarNav">
         <li class="nav-item active">
-          <a class="nav-link nav-home" href="#top" aria-label="Home">
+          <a class="nav-link nav-home" href="{{ "" | relURL }}" aria-label="Home">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9.5 19.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </li>
         <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">Download</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.docs_url | relURL }}">Documentation</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.changelog_url }}" target="_blank" rel="noopener">Changelog</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.changelog_url | relURL }}">Changelog</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.repo_url }}" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </div>
