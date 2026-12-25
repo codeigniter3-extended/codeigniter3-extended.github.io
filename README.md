@@ -48,8 +48,39 @@ scripts/                  Update release info & fetch user_guide from GitHub rel
 
 ## Preview locally
 
-Requires [Hugo](https://gohugo.io/installation/) (the workflow uses version
-`0.173.1`).
+The workflow uses Hugo version `0.173.1`. Either install
+[Hugo](https://gohugo.io/installation/) or use the official Docker image
+(`ghcr.io/gohugoio/hugo:v0.173.1`).
+
+### With Docker (no Hugo install needed)
+
+Create the cache directory once to avoid permission issues:
+
+```sh
+mkdir -p "$HOME/.cache/hugo_cache"
+```
+
+Build the site, add the user guide, then serve the output:
+
+```sh
+docker run --rm -v "$PWD":/project -v "$HOME/.cache/hugo_cache":/cache \
+  ghcr.io/gohugoio/hugo:v0.173.1 build --gc
+./scripts/fetch-user-guide.sh
+python3 -m http.server 4000 --directory public
+```
+
+Then open <http://localhost:4000>.
+
+For live reload of the landing page (without the user guide):
+
+```sh
+docker run --rm -v "$PWD":/project -v "$HOME/.cache/hugo_cache":/cache \
+  -p 1313:1313 ghcr.io/gohugoio/hugo:v0.173.1 server --bind 0.0.0.0
+```
+
+Then open <http://localhost:1313>.
+
+### With local Hugo
 
 Build the site, add the user guide, then serve the output:
 
