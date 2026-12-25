@@ -19,7 +19,7 @@
           </a>
         </li>
         <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">Download</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.docs_url | relURL | strings.TrimPrefix "/" }}">Documentation</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.docs_url | relURL }}">Documentation</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.changelog_url }}" target="_blank" rel="noopener">Changelog</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ .Site.Params.repo_url }}" target="_blank" rel="noopener">GitHub</a></li>
       </ul>

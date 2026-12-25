@@ -7,8 +7,8 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta name="release-version" content="{{ .Site.Params.version }}">
   <meta name="theme-color" content="#dd4814">
-  <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL | strings.TrimPrefix "/" }}">
-  <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL | strings.TrimPrefix "/" }}">
+  <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}">
 </head>
 <body>
 
@@ -18,6 +18,6 @@
 
   {{ partial "footer.html" . }}
 
-  <script src="{{ "assets/js/main.js" | relURL | strings.TrimPrefix "/" }}" defer></script>
+  <script src="{{ "assets/js/main.js" | relURL }}" defer></script>
 </body>
 </html>

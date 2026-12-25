@@ -4,6 +4,7 @@ title = "CodeIgniter 3 Extended"
 publishDir = "public"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 disableHugoGeneratorInject = true
+relativeURLs = true
 
 [params]
 description = "CodeIgniter 3 Extended is a community-maintained fork of CodeIgniter: a powerful PHP framework with a very small footprint, with fresh bug fixes and PHP 8.1 compatibility."

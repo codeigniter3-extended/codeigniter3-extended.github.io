@@ -3,7 +3,7 @@
       <div class="container">
         <ul class="footer-nav">
           <li><a href="{{ .Site.Params.repo_url }}/releases/download/{{ .Site.Params.version }}/CodeIgniter-{{ .Site.Params.version }}.zip">Download</a></li>
-          <li><a href="{{ .Site.Params.docs_url | relURL | strings.TrimPrefix "/" }}">Documentation</a></li>
+          <li><a href="{{ .Site.Params.docs_url | relURL }}">Documentation</a></li>
           <li><a href="{{ .Site.Params.releases_url }}" target="_blank" rel="noopener">Releases</a></li>
           <li><a href="{{ .Site.Params.license_url }}" target="_blank" rel="noopener">License</a></li>
         </ul>
